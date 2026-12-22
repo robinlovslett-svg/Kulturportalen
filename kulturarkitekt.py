@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from __future__ import annotations
 """Kulturarkitekten – kobler kulturdata til Mistral Large via La Plateforme API.
 
 Bruk:
