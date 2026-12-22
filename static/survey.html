@@ -8,8 +8,6 @@
 </head>
 <body class="landing-body">
 
-<canvas id="stars"></canvas>
-
 <header class="topbar topbar-dark">
   <h1>Kulturportalen</h1>
   <nav>
@@ -174,21 +172,6 @@
 
 <script src="/static/survey.js"></script>
 <script>
-/* stjernehimmel */
-const cv = document.getElementById("stars"), cx = cv.getContext("2d");
-let stars = [];
-function resize(){ cv.width = innerWidth; cv.height = innerHeight;
-  stars = Array.from({length: Math.min(220, innerWidth/6)}, () => ({
-    x: Math.random()*cv.width, y: Math.random()*cv.height,
-    r: Math.random()*1.4+0.3, s: Math.random()*0.25+0.05, a: Math.random()*0.5+0.2 }));
-}
-addEventListener("resize", resize); resize();
-(function draw(){ cx.clearRect(0,0,cv.width,cv.height);
-  for (const s of stars){ s.y += s.s; if (s.y > cv.height) s.y = -2;
-    cx.globalAlpha = s.a; cx.fillStyle = "#bfefff";
-    cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); }
-  cx.globalAlpha = 1; requestAnimationFrame(draw); })();
-
 /* huset */
 fetch("/modell.json").then(r => r.json()).then(m => {
   const hus = document.getElementById("hus");
@@ -240,7 +223,7 @@ fetch("/modell.json").then(r => r.json()).then(m => {
 for (const id of ["startBtn", "startBtn2"]) {
   document.getElementById(id).addEventListener("click", () => {
     document.body.classList.remove("landing-body");
-    document.querySelectorAll(".scroll-sec, .hero-landing, footer, #stars").forEach(e => e.style.display = "none");
+    document.querySelectorAll(".scroll-sec, .hero-landing, footer").forEach(e => e.style.display = "none");
     document.getElementById("surveyWrap").hidden = false;
     window.scrollTo(0, 0);
   });
@@ -252,7 +235,7 @@ for (const a of document.querySelectorAll('header nav a[href^="#"]')) {
       e.preventDefault();
       wrap.hidden = true;
       document.body.classList.add("landing-body");
-      document.querySelectorAll(".scroll-sec, .hero-landing, footer, #stars").forEach(el => el.style.display = "");
+      document.querySelectorAll(".scroll-sec, .hero-landing, footer").forEach(el => el.style.display = "");
       const t = document.querySelector(a.getAttribute("href"));
       if (t) t.scrollIntoView({ behavior: "smooth" });
     }

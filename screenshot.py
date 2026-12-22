@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Ta skjermbilder av portalen for visuell iterasjon. Bruk: python3 screenshot.py [url-suffix] [navn]"""
 import sys
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8000"
-OUT = "/workspace/.vibe/shots"
+OUT = str(Path(__file__).parent / ".vibe" / "shots")
 import os; os.makedirs(OUT, exist_ok=True)
 
 pages = [

@@ -337,7 +337,6 @@ select { background: #1e1842; color: #f2f0fa; border-color: rgba(255,255,255,0.1
 @media (max-width: 560px) { .steps-row { grid-template-columns: 1fr; } .contact-card { flex-direction: column; text-align: center; } }
 
 /* ---------- NY LANDING v2 (aider/ncocean-inspirert) ---------- */
-#stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .scroll-sec { min-height: 90vh; display: flex; align-items: center; }
 .scroll-sec.alt { background: rgba(255,255,255,0.025); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
 .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; max-width: 1100px; margin: 0 auto; width: 100%; }
