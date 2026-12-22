@@ -47,8 +47,14 @@ header.topbar h1 {
   background-clip: text;
   color: transparent;
 }
-header.topbar nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
-header.topbar nav a:hover { color: var(--accent-dark); }
+header.topbar nav { display: flex; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
+header.topbar nav a {
+  color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+  padding: 0.4rem 0.95rem; border: 1px solid var(--line); border-radius: 999px;
+  transition: all 0.15s;
+}
+header.topbar nav a:hover { color: var(--accent-dark); border-color: var(--accent); background: rgba(0,0,0,0.03); }
+header.topbar nav a.active { color: var(--accent-dark); border-color: var(--accent); background: rgba(95,212,196,0.1); font-weight: 600; }
 
 .hero {
   background: var(--grad);
@@ -207,9 +213,10 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 2r
 .grid-overlay { position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
   background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%); }
-.topbar-dark { background: rgba(13,11,20,0.75); border-bottom: 1px solid rgba(255,255,255,0.08); position: relative; z-index: 5; }
-.topbar-dark nav a { color: #a9a5c2; }
-.topbar-dark nav a:hover { color: #fff; }
+header.topbar-dark { background: rgba(13,11,20,0.75); border-bottom: 1px solid rgba(255,255,255,0.08); }
+header.topbar-dark nav a { color: #a9a5c2; border-color: rgba(255,255,255,0.18); }
+header.topbar-dark nav a:hover { color: #fff; border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.06); }
+header.topbar-dark nav a.active { color: #5fd4c4; border-color: #5fd4c4; background: rgba(95,212,196,0.1); }
 .hero-landing { position: relative; z-index: 2; text-align: center; padding: 5.5rem 1.5rem 3.5rem; }
 .hero-landing-inner { max-width: 900px; margin: 0 auto; }
 .hero-eyebrow-dark { display: inline-block; text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.78rem; font-weight: 700; color: #5fd4c4;
